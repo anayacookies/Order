@@ -148,6 +148,54 @@ td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertic
 .note{font-size:13px;color:var(--muted);font-weight:600;line-height:1.55}
 .foot{text-align:center;color:var(--muted);font-weight:600;font-size:13px;padding:34px 0 8px;line-height:1.7}
 .foot a{color:var(--pinkd);font-weight:800}
+.foot .credit{font-size:11.5px;opacity:.7;margin-top:2px}
+.hero .btn{margin:0 8px 8px 0}
+/* Kue-kue kecil lompat-lompat di hero (SVG + CSS, bonus) */
+.hero .kue{position:absolute;z-index:2;pointer-events:none;line-height:0}
+.hero .kue i{display:block;transform-origin:50% 100%;filter:drop-shadow(0 5px 5px rgba(150,84,20,.28));
+  animation:kueHop var(--t,1.8s) cubic-bezier(.34,1.3,.64,1) var(--d,0s) infinite}
+.hero .kue svg{display:block;width:100%;height:auto;overflow:visible}
+.hero .kue:after{content:"";position:absolute;left:10%;right:10%;bottom:-6px;height:8px;border-radius:50%;
+  background:rgba(150,84,20,.30);filter:blur(2px);animation:kueShadow var(--t,1.8s) ease-in-out var(--d,0s) infinite}
+.hero .k-nastar svg{transform:rotate(-14deg)}
+.hero .k-nastar.flip svg{transform:scaleX(-1) rotate(-10deg)}
+.hero .k-kastangel svg{transform:rotate(-7deg)}
+.hero .k-putri svg{transform:rotate(-18deg)}
+.hero .k-lidah svg{transform:rotate(-16deg)}
+.hero .k-sagu svg{transform:rotate(8deg)}
+.hero .k-palm svg{transform:rotate(-6deg)}
+.hero .k-mede svg{transform:rotate(7deg)}
+.hero .k-stik svg{transform:rotate(-9deg)}
+.hero .k-chips svg{transform:rotate(10deg)}
+.hero .k-sagucok svg{transform:rotate(-10deg)}
+.hero .k-nastark svg{transform:rotate(6deg)}
+.hero{padding-bottom:90px}
+.hero .k1{left:2.5%;bottom:12px;width:50px}
+.hero .k7{left:10.5%;bottom:7px;width:54px}
+.hero .k2{left:18.5%;bottom:14px;width:60px}
+.hero .k8{left:26.5%;bottom:8px;width:56px}
+.hero .k3{left:34.5%;bottom:12px;width:62px}
+.hero .k9{left:42.5%;bottom:16px;width:58px}
+.hero .k4{left:50.5%;bottom:8px;width:48px}
+.hero .k10{left:58.5%;bottom:13px;width:56px}
+.hero .k5{left:66.5%;bottom:9px;width:58px}
+.hero .k11{left:74.5%;bottom:14px;width:50px}
+.hero .k6{left:82.5%;bottom:8px;width:58px}
+.hero .k12{left:90.5%;bottom:12px;width:54px}
+@keyframes kueHop{0%{transform:translateY(0) scale(1.14,.8)}20%{transform:translateY(calc(var(--hop,-30px)*.82)) scale(.92,1.1) rotate(-8deg)}
+  40%{transform:translateY(var(--hop,-30px)) scale(1,1) rotate(5deg)}60%{transform:translateY(0) scale(1.16,.78)}
+  76%{transform:translateY(calc(var(--hop,-30px)*.36)) scale(.95,1.06) rotate(3deg)}90%,100%{transform:translateY(0) scale(1,1)}}
+@keyframes kueShadow{0%,60%,100%{transform:scaleX(1);opacity:1}40%{transform:scaleX(.55);opacity:.45}76%{transform:scaleX(.8);opacity:.7}}
+@media(max-width:560px){
+  .hero{padding-bottom:130px}
+  .hero .kue{width:42px}
+  .hero .k1{left:2%;bottom:10px}.hero .k3{left:18%;bottom:8px;width:46px}
+  .hero .k5{left:34%;bottom:11px}.hero .k7{left:50%;bottom:8px}
+  .hero .k9{left:66%;bottom:12px}.hero .k11{left:82%;bottom:9px;width:40px}
+  .hero .k2{left:9%;bottom:56px;width:46px}.hero .k4{left:26%;bottom:54px;width:38px}
+  .hero .k6{left:42%;bottom:57px;width:46px}.hero .k8{left:58%;bottom:54px}
+  .hero .k10{left:73%;bottom:57px}.hero .k12{left:86%;bottom:54px;width:40px}
+}
 
 /* ===== ANIMASI PINK ELEGAN (Premium) — transform/opacity saja, ringan di HP ===== */
 @keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
@@ -248,11 +296,23 @@ nav.bottom button.on svg{animation:dayPop .4s cubic-bezier(.34,1.8,.64,1)}
 <main class="wrap">
 <section class="view on" id="view-home">
   <div class="hero"><span class="floaty f1"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4z"/></svg></span><span class="floaty f2"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor" opacity=".65"><circle cx="20" cy="9" r="7"/><circle cx="30.5" cy="16.6" r="7"/><circle cx="26.5" cy="28.4" r="7"/><circle cx="13.5" cy="28.4" r="7"/><circle cx="9.5" cy="16.6" r="7"/></g><circle cx="20" cy="20" r="5.5" fill="#e8b34b"/></svg></span><span class="floaty f3"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor" opacity=".65"><circle cx="20" cy="9" r="7"/><circle cx="30.5" cy="16.6" r="7"/><circle cx="26.5" cy="28.4" r="7"/><circle cx="13.5" cy="28.4" r="7"/><circle cx="9.5" cy="16.6" r="7"/></g><circle cx="20" cy="20" r="5.5" fill="#e8b34b"/></svg></span><span class="floaty f4"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4z"/></svg></span><span class="floaty f5"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4z"/></svg></span><span class="floaty f6"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor" opacity=".65"><circle cx="20" cy="9" r="7"/><circle cx="30.5" cy="16.6" r="7"/><circle cx="26.5" cy="28.4" r="7"/><circle cx="13.5" cy="28.4" r="7"/><circle cx="9.5" cy="16.6" r="7"/></g><circle cx="20" cy="20" r="5.5" fill="#e8b34b"/></svg></span>
+    <span class="kue k-putri k1" style="--d:-.55s;--t:1.95s;--hop:-24px" aria-hidden="true"><i><svg viewBox="0 0 72 52" aria-hidden="true"><path d="M52 8C34 2 14 12 12 26c-2 14 14 24 30 22 5-1 9-3 12-6-14-2-24-8-26-17-2-9 8-17 24-17Z" fill="#ffffff" stroke="#dfb7c8" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 14c-5 4-7 10-6 16" fill="none" stroke="#f6e3ec" stroke-width="3.4" stroke-linecap="round"/><g fill="#eed3de"><circle cx="22" cy="19" r="1.7"/><circle cx="17" cy="29" r="1.7"/><circle cx="25" cy="38" r="1.7"/><circle cx="33" cy="13" r="1.5"/><circle cx="36" cy="44" r="1.5"/><circle cx="27" cy="28" r="1.4"/></g><path d="M58 12l1.6 4.4L64 18l-4.4 1.6L58 24l-1.6-4.4L52 18l4.4-1.6Z" fill="#f7a8c4"/></svg></i></span>
+    <span class="kue k-lidah k2" style="--d:-.25s;--t:1.7s;--hop:-26px" aria-hidden="true"><i><svg viewBox="0 0 76 40" aria-hidden="true"><path d="M4 20C18 8 52 6 72 20 52 34 18 32 4 20Z" fill="#f6cf8a" stroke="#c98a35" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 20c16-4 36-4 52 0" fill="none" stroke="#d99b45" stroke-width="2.4" stroke-linecap="round"/><path d="M14 14c14-4 34-4 48 1M14 27c14 4 34 4 48-1" fill="none" stroke="#e8b45e" stroke-width="2" stroke-linecap="round"/><g stroke="#ffd93b" stroke-width="2.6" stroke-linecap="round"><path d="M24 19l6-3M36 21l6-3M48 19l6-3"/></g><ellipse cx="30" cy="13" rx="11" ry="2.8" fill="#fff6df" opacity=".7" transform="rotate(-6 30 13)"/></svg></i></span>
+    <span class="kue k-nastar k3" style="--d:0s;--t:1.8s;--hop:-34px" aria-hidden="true"><i><svg viewBox="0 0 76 52" aria-hidden="true"><path d="M6 26C18 10 42 6 58 16c5 3 8 7 8 10s-3 7-8 10C42 46 18 42 6 26Z" fill="#f0b45c" stroke="#b96a1e" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 26c12 16 36 20 52 10 5-3 8-7 8-10-14 10-42 12-60 0Z" fill="#dd8f33" opacity=".55"/><path d="M13 26c10-11 28-14 40-7 4 2 6 5 6 7s-2 5-6 7c-12 7-30 4-40-7Z" fill="none" stroke="#c97b24" stroke-width="2" stroke-dasharray="3 3.4" opacity=".75"/><path d="M11 26c16-4 34-4 50 0M25 24l-6-7M25 27l-6 7M37 23l-5-8M37 26l-5 8M49 24l-4-7M49 27l-4 7" fill="none" stroke="#a85a14" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="29" cy="15" rx="12" ry="3.6" fill="#fff6df" opacity=".65" transform="rotate(-12 29 15)"/><path d="M64 26l5-6" stroke="#5b3413" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="70.5" cy="17.5" rx="3.4" ry="4.8" fill="#6b3a16" transform="rotate(34 70.5 17.5)"/><circle cx="68.6" cy="13.8" r="1.5" fill="#8a5525"/><circle cx="71.8" cy="13.4" r="1.5" fill="#8a5525"/><circle cx="73.4" cy="16" r="1.4" fill="#8a5525"/></svg></i></span>
+    <span class="kue k-sagu k4" style="--d:-.8s;--t:2.1s;--hop:-28px" aria-hidden="true"><i><svg viewBox="0 0 72 52" aria-hidden="true"><g fill="#f3d9a4" stroke="#d9a856" stroke-width="2.2"><circle cx="50" cy="26" r="10"/><circle cx="46" cy="36" r="10"/><circle cx="36" cy="40" r="10"/><circle cx="26" cy="36" r="10"/><circle cx="22" cy="26" r="10"/><circle cx="26" cy="16" r="10"/><circle cx="36" cy="12" r="10"/><circle cx="46" cy="16" r="10"/></g><circle cx="36" cy="26" r="14" fill="#f7e3b8" stroke="#d9a856" stroke-width="2.2"/><path d="M28 26a8 8 0 1 1 16 0 6 6 0 1 0-12 0 3.6 3.6 0 1 1 7.2 0" fill="none" stroke="#cf9a4e" stroke-width="2.4" stroke-linecap="round"/><g stroke="#f5b921" stroke-width="2.6" stroke-linecap="round"><path d="M24 14l6-3M44 12l6 2M50 34l6 3M18 36l6 2"/></g></svg></i></span>
+    <span class="kue k-kastangel k5" style="--d:-.4s;--t:1.62s;--hop:-30px" aria-hidden="true"><i><svg viewBox="0 0 72 52" aria-hidden="true"><g transform="rotate(13 36 26)"><rect x="10" y="20" width="52" height="15" rx="5" fill="#e3a94f" stroke="#b97a26" stroke-width="2.4"/></g><g transform="rotate(-9 36 26)"><rect x="8" y="18" width="56" height="17" rx="5" fill="#f2c26b" stroke="#b97a26" stroke-width="2.4"/><rect x="8" y="18" width="56" height="6.5" rx="3.2" fill="#f8d488"/><path d="M12 31h48" stroke="#d99b45" stroke-width="2.2" stroke-linecap="round"/><g stroke="#ffd93b" stroke-width="2.8" stroke-linecap="round"><path d="M15 23l7-3M27 24l7-3M39 23l7-3M51 24l7-3"/></g><g stroke="#f5a623" stroke-width="2.4" stroke-linecap="round"><path d="M20 26l6-2M33 27l6-2M46 26l6-2"/></g></g></svg></i></span>
+    <span class="kue k-nastar flip k6" style="--d:-1.05s;--t:2.25s;--hop:-25px" aria-hidden="true"><i><svg viewBox="0 0 76 52" aria-hidden="true"><path d="M6 26C18 10 42 6 58 16c5 3 8 7 8 10s-3 7-8 10C42 46 18 42 6 26Z" fill="#f0b45c" stroke="#b96a1e" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 26c12 16 36 20 52 10 5-3 8-7 8-10-14 10-42 12-60 0Z" fill="#dd8f33" opacity=".55"/><path d="M13 26c10-11 28-14 40-7 4 2 6 5 6 7s-2 5-6 7c-12 7-30 4-40-7Z" fill="none" stroke="#c97b24" stroke-width="2" stroke-dasharray="3 3.4" opacity=".75"/><path d="M11 26c16-4 34-4 50 0M25 24l-6-7M25 27l-6 7M37 23l-5-8M37 26l-5 8M49 24l-4-7M49 27l-4 7" fill="none" stroke="#a85a14" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="29" cy="15" rx="12" ry="3.6" fill="#fff6df" opacity=".65" transform="rotate(-12 29 15)"/><path d="M64 26l5-6" stroke="#5b3413" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="70.5" cy="17.5" rx="3.4" ry="4.8" fill="#6b3a16" transform="rotate(34 70.5 17.5)"/><circle cx="68.6" cy="13.8" r="1.5" fill="#8a5525"/><circle cx="71.8" cy="13.4" r="1.5" fill="#8a5525"/><circle cx="73.4" cy="16" r="1.4" fill="#8a5525"/></svg></i></span>
+<span class="kue k-palm k7" style="--d:-.95s;--t:1.58s;--hop:-29px" aria-hidden="true"><i><svg viewBox="0 0 72 52" aria-hidden="true"><g fill="#b06a35" stroke="#7d451c" stroke-width="2.2"><circle cx="20" cy="20" r="9"/><circle cx="32" cy="13" r="9"/><circle cx="45" cy="15" r="9"/><circle cx="53" cy="24" r="9"/><circle cx="50" cy="36" r="9"/><circle cx="38" cy="41" r="9"/><circle cx="25" cy="38" r="9"/><circle cx="17" cy="30" r="9"/></g><ellipse cx="36" cy="27" rx="24" ry="18" fill="#c07c40"/><ellipse cx="28" cy="20" rx="13" ry="7" fill="#d69a5c" opacity=".8" transform="rotate(-14 28 20)"/><g fill="#7d451c"><circle cx="24" cy="30" r="1.8"/><circle cx="33" cy="36" r="1.8"/><circle cx="45" cy="32" r="1.8"/><circle cx="50" cy="24" r="1.6"/><circle cx="40" cy="22" r="1.6"/><circle cx="29" cy="17" r="1.5"/><circle cx="20" cy="24" r="1.5"/></g><g fill="#e8b57e"><circle cx="27" cy="26" r="1.5"/><circle cx="38" cy="30" r="1.5"/><circle cx="47" cy="38" r="1.4"/><circle cx="44" cy="17" r="1.4"/></g><g stroke="#ffd93b" stroke-width="2.8" stroke-linecap="round"><path d="M25 15l7-3M37 12l7 2M47 17l6 3"/></g></svg></i></span>
+    <span class="kue k-mede k8" style="--d:-.18s;--t:2.02s;--hop:-27px" aria-hidden="true"><i><svg viewBox="0 0 72 52" aria-hidden="true"><ellipse cx="36" cy="28" rx="28" ry="20" fill="#5a3421" stroke="#3a1f10" stroke-width="2.4"/><path d="M12 34c8 9 40 11 48 0-6 11-42 12-48 0Z" fill="#432512" opacity=".7"/><ellipse cx="25" cy="19" rx="11" ry="4.5" fill="#8a5a38" opacity=".85" transform="rotate(-14 25 19)"/><g fill="#2e170b"><circle cx="19" cy="30" r="2.6"/><circle cx="28" cy="39" r="2.6"/><circle cx="52" cy="36" r="2.6"/><circle cx="57" cy="27" r="2.2"/></g><path d="M37 10c9-4 18 3 15 12-2 8-12 11-18 6-6-5-5-15 3-18Z" fill="#f3d9ae" stroke="#c99a5b" stroke-width="2.4" stroke-linejoin="round"/><path d="M39 15c6-2 11 2 9 8-1 5-7 7-11 4" fill="none" stroke="#d9b078" stroke-width="2.4" stroke-linecap="round"/></svg></i></span>
+    <span class="kue k-stik k9" style="--d:-1.25s;--t:1.74s;--hop:-32px" aria-hidden="true"><i><svg viewBox="0 0 72 52" aria-hidden="true"><rect x="6" y="22" width="60" height="17" rx="8.5" fill="#f2c26b" stroke="#b97a26" stroke-width="2.4"/><path d="M10 34h52" stroke="#d99b45" stroke-width="2.4" stroke-linecap="round"/><g stroke="#ffd93b" stroke-width="2.6" stroke-linecap="round"><path d="M14 29l6-2M56 29l6-2"/></g><rect x="15" y="12" width="42" height="15" rx="5" fill="#5a3421" stroke="#3a1f10" stroke-width="2.4"/><path d="M25.5 13v13M36 13v13M46.5 13v13" stroke="#3a1f10" stroke-width="2.2"/><path d="M19 17h34" stroke="#8a5a38" stroke-width="2.6" stroke-linecap="round"/></svg></i></span>
+    <span class="kue k-chips k10" style="--d:-.68s;--t:1.88s;--hop:-35px" aria-hidden="true"><i><svg viewBox="0 0 72 52" aria-hidden="true"><ellipse cx="36" cy="27" rx="28" ry="21" fill="#d99a4e" stroke="#a86a24" stroke-width="2.4"/><path d="M12 34c9 10 39 11 48 0-6 12-42 13-48 0Z" fill="#bd7c33" opacity=".65"/><ellipse cx="25" cy="17" rx="11" ry="4.5" fill="#f6cf8a" opacity=".9" transform="rotate(-14 25 17)"/><g fill="#4a2a17"><path d="M22 22l6-2 1 6-6 2Z"/><path d="M38 15l6 1-2 6-6-1Z"/><path d="M50 25l6-1 0 6-6 1Z"/><path d="M30 32l6-2 2 6-6 2Z"/><path d="M45 37l6-1 1 5-6 2Z"/><path d="M16 33l5-1 1 5-5 1Z"/></g></svg></i></span>
+    <span class="kue k-sagucok k11" style="--d:-1.5s;--t:2.18s;--hop:-26px" aria-hidden="true"><i><svg viewBox="0 0 72 52" aria-hidden="true"><g fill="#6b3d24" stroke="#452412" stroke-width="2.2"><circle cx="50" cy="26" r="10"/><circle cx="46" cy="36" r="10"/><circle cx="36" cy="40" r="10"/><circle cx="26" cy="36" r="10"/><circle cx="22" cy="26" r="10"/><circle cx="26" cy="16" r="10"/><circle cx="36" cy="12" r="10"/><circle cx="46" cy="16" r="10"/></g><circle cx="36" cy="26" r="14" fill="#7d4b2c" stroke="#452412" stroke-width="2.2"/><path d="M28 26a8 8 0 1 1 16 0 6 6 0 1 0-12 0 3.6 3.6 0 1 1 7.2 0" fill="none" stroke="#b9835a" stroke-width="2.4" stroke-linecap="round"/><g fill="none" stroke="#f7e3ee" stroke-width="2.4" stroke-linecap="round"><path d="M20 16c6 3 10 3 16 0M38 40c6 3 10 3 15 0"/></g></svg></i></span>
+    <span class="kue k-nastark k12" style="--d:-.35s;--t:1.66s;--hop:-31px" aria-hidden="true"><i><svg viewBox="0 0 72 52" aria-hidden="true"><ellipse cx="36" cy="28" rx="27" ry="20" fill="#f0b45c" stroke="#b96a1e" stroke-width="2.4"/><path d="M13 35c9 10 37 11 46 0-6 12-40 12-46 0Z" fill="#dd8f33" opacity=".6"/><ellipse cx="25" cy="19" rx="11" ry="4.5" fill="#fff6df" opacity=".65" transform="rotate(-14 25 19)"/><g stroke="#ffd93b" stroke-width="3" stroke-linecap="round"><path d="M18 20l8-3M28 15l8-2M40 14l8 1M50 19l7 3M22 27l8-2M35 24l8-1M47 28l7 2M29 33l7-1"/></g><g stroke="#f5a623" stroke-width="2.4" stroke-linecap="round"><path d="M24 23l6-2M42 20l6 1M36 30l6-1"/></g></svg></i></span>
     <div>
       <h1 id="heroTitle">Kue kering premium, dibuat dengan cinta</h1>
       <p id="heroSub">Pilih toples favoritmu, checkout rapi langsung ke WhatsApp. Semua menu ukuran 350 gram.</p>
       <button class="btn" data-goto="katalog">Lihat Katalog</button>
-      <button class="btn ghost" id="btnInstall" hidden>Pasang Aplikasi</button>
+      <button class="btn ghost" id="btnInstall">Pasang Aplikasi</button>
     </div>
     <img class="heroimg js-logo" alt="Logo Anaya Cookies EST 2023">
   </div>
@@ -296,6 +356,7 @@ nav.bottom button.on svg{animation:dayPop .4s cubic-bezier(.34,1.8,.64,1)}
   Anaya Cookies · EST 2023<br>
   <a id="footIg" href="https://www.instagram.com/anaya_cookies06" target="_blank" rel="noopener">@anaya_cookies06</a> ·
   <a id="footWa" href="https://wa.me/6285890180487" target="_blank" rel="noopener">WhatsApp 0858-9018-0487</a>
+  <div class="credit">by WIbuyyyy</div>
 </div>
 </main>
 
@@ -534,7 +595,8 @@ function renderVouchers(){
   }).join(""):'<div class="empty">Belum ada voucher aktif. Pantau terus ya!</div>';
 }
 function renderTesti(){
-  $("#testiList").innerHTML=state.testimonials.length?state.testimonials.map(function(t,i){
+  var list=state.testimonials.filter(function(t){return t.approved;});
+  $("#testiList").innerHTML=list.length?list.map(function(t,i){
     return '<div class="testi pop" style="--i:'+i+'"><span class="stars">'+"★".repeat(Math.max(1,Math.min(5,t.rating||5)))+'</span>'
       +'<p style="margin:8px 0 0">'+esc(t.message)+'</p><b>'+esc(t.name)+'</b></div>';
   }).join(""):'<div class="empty">Belum ada testimoni tampil. Jadi yang pertama yuk!</div>';
@@ -916,7 +978,9 @@ function openAdmin(){
      +'<form id="loginForm">'
      +(LIVE?'<div class="field"><label>Email admin</label><input id="adEmail" type="email" required></div>':"")
      +'<div class="field"><label>'+(LIVE?"Password":"PIN pratinjau")+'</label><input id="adPass" type="password" required></div>'
-     +'<button class="btn" style="width:100%">Masuk</button></form>');
+     +'<button class="btn" style="width:100%">Masuk</button></form>'
+     +'<button class="btn ghost" id="adInstallLogin" style="width:100%;margin-top:10px">Pasang Aplikasi</button>');
+    $("#adInstallLogin").addEventListener("click",installApp);
     $("#loginForm").addEventListener("submit",function(e){
       e.preventDefault();
       if(!LIVE){
@@ -960,7 +1024,9 @@ function adminHome(){
    +'<button data-admin="loyalty">Loyalty<small>Stamp buyer</small></button>'
    +'<button data-admin="testi">Testimoni<small>'+pendingTesti+' menunggu persetujuan</small></button>'
    +'<button data-admin="settings">Pengaturan<small>WA, IG, teks hero, password</small></button>'
-   +'</div><button class="btn ghost" id="adLogout">Keluar Admin</button>');
+   +'</div><button class="btn ghost" id="adInstall">Pasang Aplikasi</button> '
+   +'<button class="btn ghost" id="adLogout">Keluar Admin</button>');
+  $("#adInstall").addEventListener("click",installApp);
   document.querySelectorAll("[data-admin]").forEach(function(b){
     b.addEventListener("click",function(){SFX.nav();
       ({menu:adminMenu,orders:adminOrders,vouchers:adminVouchers,
@@ -1193,6 +1259,7 @@ function adminLoyalty(){
 }
 function adminTesti(){
   openSheet("admin",backBtn()+'<h2 style="margin-top:12px">Testimoni</h2>'
+   +'<button class="btn" id="adAddTesti" style="width:100%;margin:8px 0 4px">+ Tambah Testimoni</button>'
    +(state.testimonials.length?state.testimonials.map(function(t,i){
       return '<div class="testi"><span class="stars">'+"★".repeat(t.rating||5)+'</span> '
        +'<span class="tag '+(t.approved?"green":"")+'">'+(t.approved?"Tampil":"Menunggu")+'</span>'
@@ -1202,6 +1269,7 @@ function adminTesti(){
        +'<button class="btn small ghost" data-tdel="'+i+'">Hapus</button></div></div>';}).join("")
      :'<div class="empty">Belum ada testimoni masuk.</div>'));
   bindBack();
+  $("#adAddTesti").addEventListener("click",adminAddTesti);
   document.querySelectorAll("[data-tapprove]").forEach(function(b){
     b.addEventListener("click",function(){var t=state.testimonials[+b.dataset.tapprove];t.approved=true;
       var save=LIVE&&t.id?sb("/rest/v1/anaya_testimonials?id=eq."+t.id,
@@ -1212,6 +1280,31 @@ function adminTesti(){
       var save=LIVE&&t.id?sb("/rest/v1/anaya_testimonials?id=eq."+t.id,{method:"DELETE"})
         :Promise.resolve(state.testimonials.splice(+b.dataset.tdel,1));
       save.then(function(){renderAll();toast("Testimoni dihapus.");adminTesti();});});});
+}
+function adminAddTesti(){
+  SFX.info();
+  openSheet("admin",'<button class="chip" id="adBackTesti">\u2190 Testimoni</button>'
+   +'<h2 style="margin-top:12px">Tambah Testimoni</h2>'
+   +'<p class="note">Testimoni yang ditambah admin langsung tampil di web (Kata Buyer).</p>'
+   +'<form id="adTestiForm"><div class="field"><label>Nama buyer</label><input id="atName" required placeholder="Nama buyer"></div>'
+   +pickField("atRating","Bintang",[
+      {value:"5",label:"\u2605\u2605\u2605\u2605\u2605",desc:"Puas banget"},
+      {value:"4",label:"\u2605\u2605\u2605\u2605",desc:"Enak"},
+      {value:"3",label:"\u2605\u2605\u2605",desc:"Biasa aja"}],"5")
+   +'<div class="field"><label>Isi testimoni</label><textarea id="atMsg" rows="3" required placeholder="Nastarnya lembut banget..."></textarea></div>'
+   +'<button class="btn" style="width:100%">Simpan &amp; Tampilkan</button></form>');
+  $("#adBackTesti").addEventListener("click",function(){SFX.nav();adminTesti();});
+  $("#adTestiForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var t={name:$("#atName").value.trim(),message:$("#atMsg").value.trim(),
+      rating:parseInt($("#atRating").value,10),approved:true};
+    if(!t.name||!t.message){SFX.error();toast("Nama dan isi testimoni diisi dulu ya.");return;}
+    var save=LIVE?sb("/rest/v1/anaya_testimonials",{method:"POST",prefer:"return=minimal",body:t})
+        .then(function(){return loadAdminData();})
+      :Promise.resolve(state.testimonials.unshift(t));
+    save.then(function(){SFX.success();renderAll();toast("Testimoni ditambah & tampil di web.");adminTesti();})
+      .catch(function(err){SFX.error();toast("Gagal simpan: "+err.message);});
+  });
 }
 function adminSettings(){
   openSheet("admin",backBtn()+'<h2 style="margin-top:12px">Pengaturan</h2>'
@@ -1299,10 +1392,12 @@ $("#btnWriteTesti").addEventListener("click",openTestiForm);
 var deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){
   e.preventDefault();deferredInstall=e;$("#btnInstall").hidden=false;});
+window.addEventListener("appinstalled",function(){deferredInstall=null;$("#btnInstall").hidden=true;});
 function installApp(){
   SFX.info();
   if(deferredInstall){var showInstall=deferredInstall.prompt.bind(deferredInstall);showInstall();
-    deferredInstall.userChoice.then(function(){deferredInstall=null;$("#btnInstall").hidden=true;});}
+    deferredInstall.userChoice.then(function(c){deferredInstall=null;
+      if(c&&c.outcome==="accepted")$("#btnInstall").hidden=true;});}
   else toast("Buka menu browser, pilih Tambahkan ke Layar Utama ya.");
 }
 $("#btnInstall").addEventListener("click",installApp);
